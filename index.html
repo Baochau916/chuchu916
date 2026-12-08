@@ -1,640 +1,370 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Chuchu Learning — Interactive eLearning</title>
-  <meta name="description" content="Elearning Course Developer, Instructional Design" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>eLearning AZ | Interactive eLearning Developer: Storyline 360 &amp; Rise 360</title>
+  <meta name="description" content="eLearning developer and instructional designer with 5+ years of experience building interactive, accessible courses, simulations and learning games in Articulate Storyline 360 and Rise 360.">
+  <meta name="author" content="eLearning AZ">
+  <meta name="theme-color" content="#142D4E">
+  <link rel="canonical" href="https://baochau916.github.io/chuchu916/">
 
-  <style>
-    :root{
-      --navy:#0B2A4A;
-      --navy2:#123B66;
-      --sky:#EAF2FF;
-      --ink:#0B1220;
-      --muted:#4B5563;
-      --line:#E6ECF6;
-      --card:#FFFFFF;
-      --radius:18px;
-      --max:1140px;
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="eLearning AZ">
+  <meta property="og:title" content="eLearning AZ | Designing Engaging Digital Learning Experiences">
+  <meta property="og:description" content="Interactive, accessible eLearning courses, simulations and learning games built with Articulate Storyline 360 and Rise 360. Explore live course demos.">
+  <meta property="og:url" content="https://baochau916.github.io/chuchu916/">
+  <meta property="og:image" content="https://baochau916.github.io/chuchu916/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="eLearning AZ: interactive eLearning portfolio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="eLearning AZ | Designing Engaging Digital Learning Experiences">
+  <meta name="twitter:description" content="Interactive eLearning courses, simulations and learning games built with Articulate Storyline 360 and Rise 360.">
+  <meta name="twitter:image" content="https://baochau916.github.io/chuchu916/assets/img/og-image.jpg">
 
-      --shadow: 0 10px 28px rgba(11,42,74,.08);
-      --shadowHover: 0 18px 46px rgba(11,42,74,.14);
-      --ease: cubic-bezier(.2,.8,.2,1);
-    }
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{
-      margin:0;
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Helvetica Neue", sans-serif;
-      color:var(--ink);
-      background:#fff;
-    }
-    a{color:inherit}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;display=swap">
+  <link rel="preload" as="image" href="assets/img/hero.webp" imagesrcset="assets/img/hero-720.webp 720w, assets/img/hero.webp 1200w" imagesizes="(max-width: 960px) 100vw, 560px">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
 
-    .wrap{max-width:var(--max); margin:0 auto; padding:0 20px;}
-
-    .btn{
-      display:inline-flex; align-items:center; gap:8px;
-      padding:12px 16px; border-radius:999px;
-      text-decoration:none; border:1px solid var(--line);
-      font-weight:800;
-      background:#fff;
-      transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .25s var(--ease), border-color .25s var(--ease);
-      will-change: transform;
-    }
-    .btn.primary{background:var(--navy); color:#fff; border-color:var(--navy);}
-    .btn.ghost{background:transparent;}
-    .btn:hover{transform: translateY(-1px); box-shadow: 0 12px 26px rgba(11,42,74,.10);}
-    .btn.primary:hover{box-shadow: 0 16px 34px rgba(11,42,74,.18);}
-
-    .chip{
-      display:inline-flex; align-items:center;
-      padding:6px 10px; border-radius:999px;
-      background:rgba(18,59,102,.08);
-      color:var(--navy2);
-      font-size:12px; font-weight:900;
-      letter-spacing:.02em;
-    }
-
-    /* Header / Nav */
-    header{
-      background: linear-gradient(180deg, var(--sky), #fff 70%);
-      border-bottom:1px solid var(--line);
-    }
-    .nav{
-      padding:16px 0;
-      display:flex; align-items:center; justify-content:space-between; gap:12px;
-    }
-    .brand{display:flex; flex-direction:column; gap:2px;}
-    .brand .name{font-weight:900; letter-spacing:.02em}
-    .brand .role{font-size:12px; color:var(--muted)}
-    .navlinks{display:flex; gap:10px; flex-wrap:wrap;}
-
-    /* Hero */
-    .hero{
-      padding:26px 0 44px;
-      display:grid;
-      grid-template-columns: 1.05fr .95fr;
-      gap:18px;
-      align-items:center;
-    }
-    h1{
-      margin:10px 0 0;
-      font-size:36px;
-      line-height:1.12;
-      letter-spacing:-.02em;
-    }
-    .sub{
-      margin:10px 0 0;
-      color:var(--muted);
-      line-height:1.65;
-      max-width:62ch;
-    }
-    .cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:16px;}
-
-    .hero-card{
-  border:0;
-  border-radius:24px;
-  background:transparent;
-  box-shadow:none;
-  overflow:hidden;
-}
-
-/* tắt hoàn toàn hover */
-.hero-card:hover{
-  transform:none;
-  box-shadow:none;
-}
-    .hero-img{
-  width:100%;
-  display:block;
-  object-fit:contain;
-  background:transparent;
-  filter: saturate(0.98) contrast(0.98);
-}
-    .hero-caption{
-      padding:12px 14px;
-      border-top:1px solid var(--line);
-      color:var(--muted);
-      font-size:13px;
-      line-height:1.45;
-    }
-
-    /* Sections */
-    section{padding:44px 0;}
-    .section-title{
-      display:flex; align-items:flex-end; justify-content:space-between; gap:16px;
-      margin-bottom:14px;
-    }
-    .section-title h2{margin:0; font-size:20px; letter-spacing:-.01em}
-    .section-title p{margin:0; color:var(--muted); line-height:1.6; max-width:80ch}
-
-    /* Grid cards */
-    .grid{
-      display:grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap:16px;
-    }
-    .card{
-      border:1px solid var(--line);
-      border-radius:var(--radius);
-      background:var(--card);
-      padding:16px;
-      box-shadow:0 8px 22px rgba(11,42,74,.06);
-      transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease);
-      will-change: transform;
-    }
-    .card:hover{
-      transform: translateY(-5px) scale(1.01);
-      box-shadow:var(--shadowHover);
-      border-color: rgba(11,42,74,.18);
-    }
-    .col4{grid-column:span 4;}
-    .col6{grid-column:span 6;}
-    .col12{grid-column:span 12;}
-    .card h3{margin:0 0 6px; font-size:16px}
-    .card p{margin:0; color:var(--muted); line-height:1.6}
-
-    /* Service icons */
-    .icon{
-      width:64px; height:64px; border-radius:12px;
-      background:rgba(11,42,74,.08);
-      display:flex; align-items:center; justify-content:center;
-      margin-bottom:10px;
-    }
-    .icon img{width:40px; height:40px; display:block}
-
-    /* Process */
-    .process{
-      background:#fff;
-      border-top:1px solid var(--line);
-      border-bottom:1px solid var(--line);
-    }
-    .step{display:flex; gap:12px; align-items:flex-start;}
-    .step .num{
-      width:34px; height:34px; border-radius:12px;
-      background:var(--navy); color:#fff;
-      display:flex; align-items:center; justify-content:center;
-      font-weight:900; flex:0 0 auto;
-    }
-
-    /* Portfolio */
-    .portfolio{
-      display:grid;
-      grid-template-columns:repeat(3, 1fr);
-      gap:16px;
-    }
-    .tile{
-      display:block;
-      border:1px solid var(--line);
-      border-radius:var(--radius);
-      overflow:hidden;
-      background:#fff;
-      box-shadow:0 8px 22px rgba(11,42,74,.06);
-      text-decoration:none;
-      transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease);
-      will-change: transform;
-      position:relative;
-    }
-    .tile:hover{
-      transform: translateY(-6px) scale(1.015);
-      box-shadow:var(--shadowHover);
-      border-color: rgba(11,42,74,.18);
-    }
-    .thumb{
-      width:100%;
-      aspect-ratio:16/9;
-      border:0;
-      display:block;
-      object-fit:cover;
-      background:#F3F7FF;
-    }
-    .meta{padding:12px 14px;}
-    .meta .title{font-weight:900}
-    .meta .desc{margin-top:4px; color:var(--muted); font-size:13px; line-height:1.55}
-    .tag{
-      display:inline-block; margin-top:8px; font-size:12px;
-      color:var(--navy2); font-weight:900;
-    }
-
-    /* Hover overlay (View Demo) */
-    .overlay{
-      position:absolute;
-      inset:0;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      background:rgba(11,42,74,.45);
-      opacity:0;
-      transition: opacity .25s var(--ease);
-    }
-    .tile:hover .overlay{opacity:1}
-    .overlay span{
-      background:#fff;
-      border-radius:999px;
-      padding:10px 14px;
-      font-weight:900;
-      border:1px solid rgba(255,255,255,.35);
-    }
-
-    /* Industries */
-    .pill-row{display:flex; flex-wrap:wrap; gap:10px;}
-    .pill{
-      padding:10px 12px;
-      border:1px solid var(--line);
-      border-radius:999px;
-      background:#fff;
-      color:var(--muted);
-      font-weight:800;
-      box-shadow:0 6px 18px rgba(11,42,74,.04);
-      transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s var(--ease);
-    }
-    .pill:hover{
-      transform: translateY(-2px);
-      box-shadow: 0 14px 30px rgba(11,42,74,.10);
-      border-color: rgba(11,42,74,.18);
-    }
-
-    /* Contact */
-    .contact{
-      background: linear-gradient(180deg, #fff, var(--sky));
-      border-top:1px solid var(--line);
-    }
-    .contact-box{
-      display:flex; flex-direction:column; gap:10px;
-      color:var(--muted);
-      line-height:1.7;
-    }
-    .contact-box b{color:var(--ink)}
-    footer{
-      padding:22px 0 46px;
-      color:var(--muted);
-      border-top:1px solid var(--line);
-    }
-
-    /* Scroll fade animation */
-    .reveal{
-      opacity:0;
-      transform: translateY(14px);
-      transition: opacity .7s var(--ease), transform .7s var(--ease);
-      will-change: opacity, transform;
-    }
-    .reveal.show{
-      opacity:1;
-      transform: translateY(0);
-    }
-
-    @media (max-width: 980px){
-      .hero{grid-template-columns:1fr; padding-bottom:32px;}
-      h1{font-size:30px}
-      .col4,.col6,.col12{grid-column:1/-1}
-      .portfolio{grid-template-columns:1fr}
-      .nav{flex-direction:column; align-items:flex-start}
-    }
-  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "eLearning AZ",
+    "url": "https://baochau916.github.io/chuchu916/",
+    "image": "https://baochau916.github.io/chuchu916/assets/img/og-image.jpg",
+    "description": "Custom eLearning development, Articulate Storyline 360 and Rise 360 development, gamification, and SCORM packaging and LMS integration.",
+    "email": "mailto:chuchu916elearning@gmail.com",
+    "telephone": "+84972525073",
+    "knowsAbout": ["Articulate Storyline 360", "Articulate Rise 360", "Instructional Design", "SCORM", "LMS Integration", "Gamification", "WCAG Accessibility"]
+  }
+  </script>
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<header>
-  <div class="wrap">
-    <div class="nav reveal">
-      <div class="brand">
-        <div class="name">CHUCHU LEARNING</div>
-        <div class="role">Interactive eLearning • Training Simulations • Storyline/Rise</div>
-      </div>
-      <div class="navlinks">
-        <a class="btn ghost" href="#services">Services</a>
-        <a class="btn ghost" href="#process">Process</a>
-        <a class="btn ghost" href="#work">Portfolio</a>
-        <a class="btn primary" href="#contact">Contact</a>
-      </div>
-    </div>
+  <!-- ============ Header / Navigation ============ -->
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="#home" aria-label="eLearning AZ, back to top">
+        <span class="brand-mark" aria-hidden="true">A<span>Z</span></span>
+        <span>eLearning <b>AZ</b></span>
+      </a>
 
-    <div class="hero">
-      <div class="reveal">
-        <span class="chip">Chuchu916</span>
-        <h1>Interactive eLearning that trains real-world performance</h1>
-        <p class="sub">
-          I build engaging eLearning and training simulations for food, retail, and corporate teams —
-          designed for practice, not passive slides.
-        </p>
-        <div class="cta">
-          <a class="btn primary" href="#work">View portfolio</a>
-          <a class="btn" href="#contact">Get in touch</a>
+      <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" aria-label="Open menu">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#services">Services</a></li>
+        <li class="nav-cta"><a class="btn btn-primary btn-sm" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ Hero ============ -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">eLearning Developer &amp; Instructional Designer</span>
+          <h1 id="hero-title">Designing Engaging <em>Digital Learning</em> Experiences</h1>
+          <p class="hero-lead">I specialize in developing interactive, accessible, and engaging eLearning courses using Articulate Storyline&nbsp;360 and Rise&nbsp;360.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#portfolio">Explore My Portfolio
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-secondary" href="#contact">Let's Work Together</a>
+          </div>
+          <div class="hero-proof">
+            <div><strong>5+</strong><span>Years in eLearning</span></div>
+            <div><strong id="project-count">9</strong><span>Live course demos</span></div>
+            <div><strong>SCORM</strong><span>LMS-ready delivery</span></div>
+          </div>
         </div>
-      </div>
 
-      <div class="hero-card reveal">
-        <img class="hero-img" src="assets/hero.png" alt="eLearning preview" />
-        </div>
-      </div>
-    </div>
-  </div>
-</header>
-
-<section id="services">
-  <div class="wrap">
-    <div class="section-title reveal">
-      <div>
-        <h2>Services</h2>
-        <p>Core eLearning services designed for real-world performance.</p>
-      </div>
-    </div>
-
-    <div class="grid">
-      <div class="card col4 reveal">
-        <div class="icon">
-          <img src="assets/icon-elearning.svg" alt="eLearning icon" />
-        </div>
-        <h3>eLearning Development</h3>
-        <p>Storyline/Rise builds with modern interactions and clean UI.</p>
-      </div>
-
-      <div class="card col4 reveal">
-        <div class="icon">
-          <img src="assets/icon-simulation2.svg" alt="Simulation icon" />
-        </div>
-        <h3>Training Simulations</h3>
-        <p>Step-by-step SOP practice for kitchen, barista, and operations.</p>
-      </div>
-
-      <div class="card col4 reveal">
-        <div class="icon">
-          <img src="assets/Picture7.png" alt="Scenario icon" />
-        </div>
-        <h3>Scenario-Based Training</h3>
-        <p>Branching decisions for service, communication, and workplace behavior.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="process" id="process">
-  <div class="wrap">
-    <div class="section-title reveal">
-      <div>
-        <h2>How We Work</h2>
-        <p>A structured process that keeps projects clear and on track.</p>
-      </div>
-    </div>
-
-    <div class="grid">
-      <div class="card col6 reveal">
-        <div class="step">
-          <div class="num">1</div>
-          <div>
-            <h3>Align on goals</h3>
-            <p>Audience, outcomes, constraints (LMS, timeline, languages).</p>
+        <div class="hero-visual reveal">
+          <div class="hero-visual-frame">
+            <img src="assets/img/hero.webp" srcset="assets/img/hero-720.webp 720w, assets/img/hero.webp 1200w" sizes="(max-width: 960px) 100vw, 560px" width="1200" height="800" alt="Illustration of an interactive eLearning course on a laptop with quizzes, progress tracking and video" fetchpriority="high">
+          </div>
+          <div class="hero-badge b1" aria-hidden="true">
+            <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/></svg></span>
+            <span><strong>Storyline 360</strong>Custom interactions</span>
+          </div>
+          <div class="hero-badge b2" aria-hidden="true">
+            <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+            <span><strong>Responsive</strong>Desktop · Tablet · Mobile</span>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="card col6 reveal">
-        <div class="step">
-          <div class="num">2</div>
-          <div>
-            <h3>Design the experience</h3>
-            <p>Structure + one sample interaction to confirm direction.</p>
+    <!-- ============ About ============ -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="about-copy reveal">
+          <span class="eyebrow">About Me</span>
+          <h2 id="about-title">Learning built for real-world performance</h2>
+          <p>I'm an <strong>eLearning Developer and Instructional Designer</strong> with more than five years of experience turning training content into interactive learning experiences people actually want to complete.</p>
+          <p>From scenario-based soft-skills courses and software simulations to compliance training and learning games, I design for practice, not passive slides, and deliver courses that run smoothly in your LMS on any device.</p>
+
+          <div class="about-industries">
+            <h3>Industries &amp; contexts</h3>
+            <ul class="tag-list">
+              <li>Food &amp; Beverage</li>
+              <li>Retail</li>
+              <li>Hospitality</li>
+              <li>Corporate Training</li>
+              <li>Compliance &amp; Awareness</li>
+              <li>Customer Service</li>
+              <li>Health &amp; Wellbeing</li>
+              <li>Education</li>
+            </ul>
           </div>
         </div>
-      </div>
 
-      <div class="card col6 reveal">
-        <div class="step">
-          <div class="num">3</div>
-          <div>
-            <h3>Build & iterate</h3>
-            <p>Develop modules, review rounds, refine visuals and flow.</p>
+        <ul class="highlights reveal" aria-label="Experience highlights">
+          <li class="highlight lead">
+            <strong>5<span>+</span></strong>
+            <p>Years of hands-on eLearning development and instructional design.</p>
+          </li>
+          <li class="highlight">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 0 0-2 2v4M15 3h4a2 2 0 0 1 2 2v4M9 21H5a2 2 0 0 1-2-2v-4M15 21h4a2 2 0 0 0 2-2v-4"/><path d="m10 9 5 3-5 3z"/></svg></span>
+            <h3>Storyline 360</h3>
+            <p>Custom interactions, triggers, variables and games.</p>
+          </li>
+          <li class="highlight">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span>
+            <h3>Rise 360</h3>
+            <p>Clean, mobile-first courses built fast.</p>
+          </li>
+          <li class="highlight">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <h3>Interactive design</h3>
+            <p>Scenarios, simulations and gamified practice.</p>
+          </li>
+          <li class="highlight">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg></span>
+            <h3>SCORM &amp; LMS</h3>
+            <p>Publishing, tracking and LMS integration.</p>
+          </li>
+          <li class="highlight wide">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"/><path d="M4 8.5l8 1.5 8-1.5M12 10v5M9 21l3-6 3 6"/></svg></span>
+            <h3>Responsive &amp; accessible</h3>
+            <p>Courses designed for every screen size, following WCAG accessibility guidelines.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ Portfolio ============ -->
+    <section class="section section-soft" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="container">
+        <div class="portfolio-head reveal">
+          <div class="section-head">
+            <span class="eyebrow">Featured Portfolio</span>
+            <h2 id="portfolio-title">Interactive courses you can try</h2>
+            <p>Every project below is a live, working demo. Open any course to experience the interactions first-hand, or read the details to see the design thinking behind it.</p>
           </div>
         </div>
-      </div>
 
-      <div class="card col6 reveal">
-        <div class="step">
-          <div class="num">4</div>
+        <div class="filters" id="project-filters" role="group" aria-label="Filter projects by category"></div>
+        <p class="sr-only" id="filter-status" role="status" aria-live="polite"></p>
+
+        <!-- Cards are generated from js/projects.js -->
+        <div class="project-grid" id="project-grid"></div>
+
+        <noscript>
+          <p>JavaScript is required to display the project gallery. Please enable JavaScript, or browse the course demos in the <a href="https://github.com/Baochau916/chuchu916/tree/main/projects">projects folder</a>.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- ============ Skills & Tools ============ -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">Skills &amp; Tools</span>
+          <h2 id="skills-title">The toolkit behind every course</h2>
+          <p>Authoring expertise and learning design fundamentals, working together.</p>
+        </div>
+
+        <ul class="skills-grid">
+          <li class="skill reveal">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 0 0-2 2v4M15 3h4a2 2 0 0 1 2 2v4M9 21H5a2 2 0 0 1-2-2v-4M15 21h4a2 2 0 0 0 2-2v-4"/><path d="m10 9 5 3-5 3z"/></svg></span>
+            <h3>Articulate Storyline 360</h3>
+            <p>Custom interactions, variables, triggers, states and JavaScript.</p>
+          </li>
+          <li class="skill reveal">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span>
+            <h3>Articulate Rise 360</h3>
+            <p>Responsive, block-based courses with embedded Storyline blocks.</p>
+          </li>
+          <li class="skill reveal">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg></span>
+            <h3>SCORM 1.2 / SCORM 2004</h3>
+            <p>Completion, scoring and progress tracking configured correctly.</p>
+          </li>
+          <li class="skill reveal">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M7 8h4M7 12h10"/></svg></span>
+            <h3>LMS Integration</h3>
+            <p>Testing and troubleshooting course packages before launch.</p>
+          </li>
+          <li class="skill reveal">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg></span>
+            <h3>Instructional Design</h3>
+            <p>Clear objectives, chunked content and meaningful assessment.</p>
+          </li>
+          <li class="skill reveal">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-4 3.6L2 14.6A3 3 0 0 0 5 18c1 0 1.9-.5 2.5-1.3L9 15h6l1.5 1.7c.6.8 1.5 1.3 2.5 1.3a3 3 0 0 0 3-3.4l-.7-6A4 4 0 0 0 17.3 5z"/></svg></span>
+            <h3>Gamification</h3>
+            <p>Points, timers, levels and challenges that motivate learners.</p>
+          </li>
+          <li class="skill reveal">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="13" height="10" rx="1.5"/><rect x="16" y="8" width="6" height="12" rx="1.5"/><path d="M6 18h6"/></svg></span>
+            <h3>Responsive eLearning</h3>
+            <p>Layouts that work on desktop, tablet and mobile.</p>
+          </li>
+          <li class="skill reveal">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"/><path d="M4 8.5l8 1.5 8-1.5M12 10v5M9 21l3-6 3 6"/></svg></span>
+            <h3>WCAG Accessibility</h3>
+            <p>Keyboard navigation, focus order, alt text and contrast.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ Services ============ -->
+    <section class="section section-soft" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">Services</span>
+          <h2 id="services-title">How I can help your team</h2>
+          <p>End-to-end eLearning development, from a single interaction to a complete course library.</p>
+        </div>
+
+        <ul class="services-grid">
+          <li class="service reveal">
+            <h3>Custom eLearning Course Development</h3>
+            <p>Complete courses designed around your learners, your content and your business goals, from storyboard to final publish.</p>
+          </li>
+          <li class="service reveal">
+            <h3>Articulate Storyline Development</h3>
+            <p>Highly interactive Storyline 360 courses with custom triggers, variables, branching scenarios and software simulations.</p>
+          </li>
+          <li class="service reveal">
+            <h3>Articulate Rise 360 Development</h3>
+            <p>Modern, mobile-friendly Rise courses that are quick to build, easy to update and great on any screen.</p>
+          </li>
+          <li class="service reveal">
+            <h3>Interactive Activities &amp; Gamification</h3>
+            <p>Drag-and-drops, scenarios, quizzes and learning games that turn knowledge checks into real practice.</p>
+          </li>
+          <li class="service reveal">
+            <h3>SCORM Packaging &amp; LMS Integration</h3>
+            <p>SCORM 1.2 / 2004 publishing with correct completion and scoring, tested so your course works in your LMS.</p>
+          </li>
+          <li class="service reveal">
+            <h3>eLearning Course Redesign &amp; Improvement</h3>
+            <p>Refresh outdated or slide-heavy courses with better structure, modern visuals and meaningful interactivity.</p>
+          </li>
+        </ul>
+
+        <div class="process" id="process">
+          <h3 class="process-title reveal">How we work</h3>
+          <ol class="process-steps reveal">
+            <li class="process-step">
+              <span class="num">1</span>
+              <h4>Align on goals</h4>
+              <p>Audience, outcomes and constraints (LMS, timeline, languages).</p>
+            </li>
+            <li class="process-step">
+              <span class="num">2</span>
+              <h4>Design the experience</h4>
+              <p>Course structure plus one sample interaction to confirm direction.</p>
+            </li>
+            <li class="process-step">
+              <span class="num">3</span>
+              <h4>Build &amp; iterate</h4>
+              <p>Develop modules, run review rounds, refine visuals and flow.</p>
+            </li>
+            <li class="process-step">
+              <span class="num">4</span>
+              <h4>Deliver &amp; support</h4>
+              <p>SCORM / web delivery, handoff notes and light post-launch support.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Contact ============ -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-panel reveal">
           <div>
-            <h3>Deliver & support</h3>
-            <p>SCORM/web delivery, handoff notes, light post-launch support.</p>
+            <span class="eyebrow">Contact</span>
+            <h2 id="contact-title">Let's build your next course together</h2>
+            <p class="lead">Share your audience, topic, timeline and preferred delivery (LMS or web). I'll reply with a quick plan and a quote range.</p>
+            <div class="hero-actions">
+              <a class="btn btn-light" href="mailto:chuchu916elearning@gmail.com?subject=eLearning%20Project%20Inquiry">Email Me
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a class="btn btn-outline-light" href="https://wa.me/84972525073" target="_blank" rel="noopener">Chat on WhatsApp</a>
+            </div>
           </div>
+
+          <ul class="contact-list">
+            <li>
+              <a class="contact-item" href="mailto:chuchu916elearning@gmail.com?subject=eLearning%20Project%20Inquiry">
+                <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+                <span><small>Email</small>chuchu916elearning@gmail.com</span>
+              </a>
+            </li>
+            <li>
+              <a class="contact-item" href="https://wa.me/84972525073" target="_blank" rel="noopener">
+                <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg></span>
+                <span><small>WhatsApp</small>+84 972 525 073</span>
+              </a>
+            </li>
+            <li>
+              <div class="contact-item">
+                <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                <span><small>Response time</small>Within 24–48 hours</span>
+              </div>
+            </li>
+          </ul>
         </div>
       </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> eLearning AZ. All rights reserved.</p>
+      <ul class="footer-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
     </div>
-  </div>
-</section>
+  </footer>
 
-<section id="work">
-  <div class="wrap">
-    <div class="section-title reveal">
-      <div>
-        <h2>Portfolio</h2>
-        <p>Selected work samples. Click a thumbnail to view a demo.</p>
-      </div>
-    </div>
-
-    <div class="portfolio">
-      <!-- Selected work samples. -->
-      <!-- Click a thumbnail to view a demo. -->
-      <a class="tile reveal" href="https://www.chuchuelearning.com/projects/project-1/Empathy%20in%20Action/story.html" target="_blank" rel="noreferrer">
-        <img class="thumb" src="assets/project1.png" alt="Project 1 thumbnail" />
-        <div class="overlay"><span>View demo</span></div>
-        <div class="meta">
-          <div class="title">Project 1</div>
-          <div class="desc">Scenario-based training</div>
-          <div class="tag">Storyline</div>
-        </div>
-      </a>
-
-      <a class="tile reveal" href="https://www.chuchuelearning.com/projects/project2/Creating%20a%20New%20Entity_Web/story.html" target="_blank" rel="noreferrer">
-        <img class="thumb" src="assets/project2.png" alt="Project 2 thumbnail" />
-        <div class="overlay"><span>View demo</span></div>
-        <div class="meta">
-          <div class="title">Project 2</div>
-          <div class="desc">Training simulation</div>
-          <div class="tag">Simulatio</div>
-        </div>
-      </a>
-
-      <a class="tile reveal" href="https://baochau916.github.io/chuchu916/projects/project-3/BAR%20DRINKS%20KNOWLEDGE/story.html
-" target="_blank" rel="noreferrer">
-        <img class="thumb" src="assets/project3.png" alt="Project 3 thumbnail" />
-        <div class="overlay"><span>View demo</span></div>
-        <div class="meta">
-          <div class="title">Project 3</div>
-          <div class="desc">Training simulation</div>
-          <div class="tag">Simulation</div>
-        </div>
-      </a>
-
-      <a class="tile reveal" href="https://baochau916.github.io/chuchu916/projects/project-4a/Mental%20Health1301/story.html" target="_blank" rel="noreferrer">
-        <img class="thumb" src="assets/project4.png" alt="Project 4 thumbnail" />
-        <div class="overlay"><span>View demo</span></div>
-        <div class="meta">
-          <div class="title">Project 4</div>
-          <div class="desc">Custom Storyline interactions</div>
-          <div class="tag">Interactions</div>
-        </div>
-      </a>
-
-      <a class="tile reveal" href="https://baochau916.github.io/chuchu916/projects/project-5/Protect%20the%20City%20game_0209/story.html
-" target="_blank" rel="noreferrer">
-        <img class="thumb" src="assets/project5.png" alt="Project 5 thumbnail" />
-        <div class="overlay"><span>View demo</span></div>
-        <div class="meta">
-          <div class="title">Project 5</div>
-          <div class="desc">Interactive quiz & game</div>
-          <div class="tag">Game</div>
-        </div>
-      </a>
-
-      <a class="tile reveal" href="https://baochau916.github.io/chuchu916/projects/project-6/Food%20Allergen%20for%20Caterers%20and%20Private%20Chefs1301/story.html" target="_blank" rel="noreferrer">
-        <img class="thumb" src="assets/project6.png" alt="Project 6 thumbnail" />
-        <div class="overlay"><span>View demo</span></div>
-        <div class="meta">
-          <div class="title">Project 6</div>
-          <div class="desc">Food safety & compliance</div>
-          <div class="tag">Compliance</div>
-        </div>
-      </a>
-
-      <a class="tile reveal" href="https://baochau916.github.io/chuchu916/projects/project-7/Who%20Wants%20to%20Be%20a%20Millionaire/story.html
-" target="_blank" rel="noreferrer">
-        <img class="thumb" src="assets/project7.png" alt="Project 7 thumbnail" />
-        <div class="overlay"><span>View demo</span></div>
-        <div class="meta">
-          <div class="title">Project 7</div>
-          <div class="desc">Interactive quiz & game</div>
-          <div class="tag">Game</div>
-        </div>
-      </a>
-
-      <a class="tile reveal" href="https://baochau916.github.io/chuchu916/projects/project-8/Dosco_1105/story.html
-" target="_blank" rel="noreferrer">
-        <img class="thumb" src="assets/project8.png" alt="Project 8 thumbnail" />
-        <div class="overlay"><span>View demo</span></div>
-        <div class="meta">
-          <div class="title">Project 8</div>
-          <div class="desc">Product training</div>
-          <div class="tag">Training</div>
-        </div>
-      </a>
-
-      <a class="tile reveal" href="https://www.chuchuelearning.com/projects/project-9/Mi%20Cocina%20Salsas%20%26%20Dressing/story.html" target="_blank" rel="noreferrer">
-        <img class="thumb" src="assets/p9.png" alt="Project 9 thumbnail" />
-        <div class="overlay"><span>View demo</span></div>
-        <div class="meta">
-          <div class="title">Project 9</div>
-          <div class="desc">Custom Storyline interactions</div>
-          <div class="tag">Interactions</div>
-        </div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="section-title reveal">
-      <div>
-        <h2>Industries</h2>
-        <p>Experience across multiple industries and training contexts.</p>
-      </div>
-    </div>
-
-    <div class="pill-row reveal">
-      <div class="pill">Food &amp; Beverage</div>
-      <div class="pill">Retail</div>
-      <div class="pill">Hospitality</div>
-      <div class="pill">Corporate Training</div>
-      <div class="pill">Compliance &amp; Awareness</div>
-      <div class="pill">Customer Service</div>
-    </div>
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <div class="wrap">
-    <div class="section-title reveal">
-      <div>
-        <h2>Contact</h2>
-        <p>Get in touch to discuss your training needs.</p>
-      </div>
-    </div>
-
-    <div class="grid">
-      <div class="card col6 reveal">
-        <h3>Let’s discuss your training goals</h3>
-        <p style="margin-top:6px; color:var(--muted); line-height:1.65;">
-          Share audience, topic, timeline, and preferred delivery (LMS/web). I’ll respond with a quick plan and quote range.
-        </p>
-        <div class="cta" style="margin-top:14px;">
-          <a class="btn primary" href="mailto:chuchu916elearning@gmail.com?subject=eLearning%20Project%20Inquiry">Email</a>
-          <a class="btn" href="https://wa.me/84972525073" target="_blank" rel="noreferrer">WhatsApp</a>
-        </div>
-      </div>
-
-      <div class="card col6 reveal">
-        <div class="contact-box">
-          <div><b>Email:</b> chuchu916elearning@gmail.com</div>
-          <div><b>WhatsApp:</b> +84 972 525 073</div>
-          <div><b>Website:</b> chuchuelearning.com</div>
-          <div><b>Response time:</b> within 24–48 hours</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">© <span id="y"></span> Chuchu Learning</div>
-</footer>
-
-<script>
-  // Year
-  document.getElementById("y").textContent = new Date().getFullYear();
-
-  // Reveal on scroll (fade from top to bottom)
-  const reveals = Array.from(document.querySelectorAll('.reveal'));
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if(entry.isIntersecting){
-        entry.target.classList.add('show');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-
-  reveals.forEach((el, i) => {
-    // Stagger slightly for a smooth cascade
-    el.style.transitionDelay = (Math.min(i, 12) * 60) + 'ms';
-    observer.observe(el);
-  });
-</script>
-
+  <script src="js/projects.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

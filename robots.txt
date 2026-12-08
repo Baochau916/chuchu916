@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://baochau916.github.io/chuchu916/sitemap.xml

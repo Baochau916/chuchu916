@@ -1,4 +1,4 @@
-/* eLearning AZ — renders project.html?id=<project id> from js/projects.js */
+/* chuchu916elearning — renders project.html?id=<project id> from js/projects.js */
 (function () {
   "use strict";
 
@@ -14,7 +14,7 @@
     for (var i = 0; i < projects.length; i++) { if (projects[i].id === id) { project = projects[i]; break; } }
 
     if (!project) {
-      document.title = "Project not found | eLearning AZ";
+      document.title = "Project not found | chuchu916elearning";
       main.innerHTML =
         '<section class="notfound"><div class="container">' +
           '<span class="eyebrow">404</span>' +
@@ -28,7 +28,7 @@
     var p = project;
 
     /* ---- Page metadata ---- */
-    var pageTitle = p.title + " | eLearning AZ Portfolio";
+    var pageTitle = p.title + " | chuchu916elearning Portfolio";
     document.title = pageTitle;
     setMeta('meta[name="description"]', p.summary);
     setMeta('meta[property="og:title"]', pageTitle);

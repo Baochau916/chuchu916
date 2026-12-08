@@ -1,4 +1,4 @@
-/* eLearning AZ — shared site behaviour (no dependencies) */
+/* chuchu916elearning — shared site behaviour (no dependencies) */
 (function () {
   "use strict";
 

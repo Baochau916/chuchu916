@@ -1,5 +1,5 @@
 /* =========================================================
-   eLearning AZ — Portfolio styles
+   chuchu916elearning — Portfolio styles
    ========================================================= */
 
 :root {
@@ -467,3 +467,28 @@ a.contact-item:hover { background: rgba(255, 255, 255, .1); border-color: rgba(2
   .detail-aside { padding: 24px; }
 }
 .more-projects .section-head { margin-bottom: 0; }
+
+/* ---------- Game-Based Learning Showcase (YouTube) ---------- */
+.showcase-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; list-style: none; margin: -24px 0 36px; }
+.showcase-tags li {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+  background: var(--bg-soft); border: 1px solid var(--line); font-size: 14px; font-weight: 700; color: var(--text);
+}
+.showcase-tags li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+.showcase-player { max-width: 980px; margin: 0 auto; padding: 12px; border-radius: 24px; background: var(--navy); box-shadow: var(--shadow-lg); }
+.video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #0b1a2e; }
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+@supports not (aspect-ratio: 16 / 9) {
+  .video-frame { height: 0; padding-top: 56.25%; }
+}
+.showcase-foot { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 32px; text-align: center; }
+.showcase-foot p { font-size: 14px; color: var(--muted); }
+.btn .yt-icon { width: 22px; height: 22px; }
+.btn:hover .yt-icon { transform: none; }
+
+@media (max-width: 640px) {
+  .showcase-tags { margin: -16px 0 28px; }
+  .showcase-player { padding: 6px; border-radius: 16px; margin: 0 -8px; }
+  .video-frame { border-radius: 11px; }
+  .showcase-foot .btn { width: 100%; white-space: normal; text-align: center; }
+}
